@@ -1,0 +1,594 @@
+{
+  "info": {
+    "name": "Monitoramento de Máquinas - CloudTech Solutions",
+    "description": "Requisições para os testes manuais da API (GET, POST, PUT e DELETE). Troque a variável baseUrl para a URL da Railway para testar em produção.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Geral",
+      "item": [
+        {
+          "name": "GET Página inicial",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          }
+        },
+        {
+          "name": "GET Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Versão",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/versao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "versao"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Documentação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/documentacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentacao"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Health (actuator)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Máquinas",
+      "item": [
+        {
+          "name": "GET Listar máquinas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Listar máquinas paradas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas?status=parada",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "parada"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Cadastrar máquina",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas/cadastro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas",
+                "cadastro"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Máquina CNC 02\",\n  \"tipo\": \"CNC\",\n  \"setor\": \"Usinagem\",\n  \"status\": \"em operação\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET Consultar máquina por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Atualizar máquina",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Máquina CNC 01\",\n  \"tipo\": \"CNC\",\n  \"setor\": \"Usinagem\",\n  \"status\": \"em manutenção\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET Histórico da máquina",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas/1/historico",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas",
+                "1",
+                "historico"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Excluir máquina",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas",
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Máquina inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Cadastro inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/maquinas/cadastro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maquinas",
+                "cadastro"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\",\n  \"tipo\": \"CNC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Produção",
+      "item": [
+        {
+          "name": "GET Listar produção",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/producao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "producao"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Produção da máquina 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/producao?maquinaId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "producao"
+              ],
+              "query": [
+                {
+                  "key": "maquinaId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Registrar produção",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/producao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "producao"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maquinaId\": 1,\n  \"consumoKw\": 12.5,\n  \"horarioAcionamento\": \"08:30\",\n  \"pecasProduzidas\": 150\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET Consultar produção por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/producao/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "producao",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Atualizar produção",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/producao/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "producao",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maquinaId\": 1,\n  \"consumoKw\": 13.2,\n  \"horarioAcionamento\": \"08:45\",\n  \"pecasProduzidas\": 165\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET Resumo de produção",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/producao/resumo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "producao",
+                "resumo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Excluir produção",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/producao/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "producao",
+                "2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Biblioteca",
+      "item": [
+        {
+          "name": "GET Listar livros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Cadastrar livro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/livros/cadastrar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "cadastrar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Banco de Dados para Iniciantes\",\n  \"autor\": \"Maria Souza\",\n  \"editora\": \"EduTech\",\n  \"ano\": 2023,\n  \"categoria\": \"Informática\",\n  \"status\": \"Disponível\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET Consultar livro por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Alterar livro",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/livros/alterar/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "alterar",
+                "3"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Banco de Dados Essencial\",\n  \"autor\": \"Maria Souza\",\n  \"editora\": \"EduTech\",\n  \"ano\": 2024,\n  \"categoria\": \"Banco de Dados\",\n  \"status\": \"Emprestado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET Livro inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Excluir livro",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "2"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
