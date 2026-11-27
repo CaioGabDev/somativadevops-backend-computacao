@@ -1,0 +1,9 @@
+target/
+dados/
+.git/
+.github/
+.idea/
+.vscode/
+docs/
+tests/
+*.md

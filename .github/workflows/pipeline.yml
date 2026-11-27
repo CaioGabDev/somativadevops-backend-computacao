@@ -1,0 +1,119 @@
+name: Pipeline CI - Build e Testes
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+  build-e-testes:
+    name: Build e testes automatizados
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Baixar o código-fonte do repositório
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar o ambiente Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Dar permissão de execução ao Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: 3. Instalar as dependências (Maven)
+        run: ./mvnw -B dependency:go-offline
+
+      - name: 4. Compilar a aplicação Spring Boot
+        run: ./mvnw -B compile
+
+      - name: 5. Executar os testes automatizados (JUnit 5 + MockMvc)
+        run: ./mvnw -B test
+
+      - name: 6. Gerar o arquivo .jar
+        run: ./mvnw -B package -DskipTests
+
+      - name: Resumo dos testes
+        if: always()
+        run: |
+          echo "## Resultado dos testes automatizados" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Classe de teste | Testes | Falhas | Erros |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          total=0
+          for arquivo in target/surefire-reports/TEST-*.xml; do
+            [ -f "$arquivo" ] || continue
+            classe=$(basename "$arquivo" .xml | sed 's/^TEST-//; s/.*\.//')
+            testes=$(grep -o -m1 'tests="[0-9]*"' "$arquivo" | grep -o '[0-9]*')
+            falhas=$(grep -o -m1 'failures="[0-9]*"' "$arquivo" | grep -o '[0-9]*')
+            erros=$(grep -o -m1 'errors="[0-9]*"' "$arquivo" | grep -o '[0-9]*')
+            total=$((total + testes))
+            echo "| $classe | $testes | $falhas | $erros |" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Total de testes executados: $total**" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar o .jar gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoramento-maquinas-jar
+          path: target/monitoramento-maquinas.jar
+
+      - name: Publicar os relatórios de teste
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-de-teste
+          path: target/surefire-reports/
+
+  deploy-railway:
+    name: Deploy na Railway
+    needs: build-e-testes
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_SERVICE: ${{ vars.RAILWAY_SERVICE }}
+      RAILWAY_URL: ${{ vars.RAILWAY_URL }}
+
+    steps:
+      - name: Baixar o código-fonte
+        uses: actions/checkout@v4
+
+      - name: Deploy com a Railway CLI
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ]; then
+            echo "Secret RAILWAY_TOKEN não configurado."
+            echo "O deploy está sendo feito pela integração GitHub -> Railway (com 'Wait for CI' ativado)."
+            exit 0
+          fi
+          npm install -g @railway/cli
+          if [ -n "$RAILWAY_SERVICE" ]; then
+            railway up --detach --service "$RAILWAY_SERVICE"
+          else
+            railway up --detach
+          fi
+
+      - name: Verificar o endpoint /status da aplicação publicada
+        run: |
+          if [ -z "$RAILWAY_URL" ]; then
+            echo "Variável RAILWAY_URL não configurada, verificação ignorada."
+            exit 0
+          fi
+          # espera a nova versão subir e confere se a API responde online
+          for tentativa in $(seq 1 20); do
+            resposta=$(curl -s "$RAILWAY_URL/status" || true)
+            if echo "$resposta" | grep -q '"online"'; then
+              echo "Aplicação online: $resposta"
+              exit 0
+            fi
+            echo "Tentativa $tentativa: aplicação ainda não respondeu, aguardando..."
+            sleep 15
+          done
+          echo "A aplicação não respondeu em $RAILWAY_URL/status"
+          exit 1
