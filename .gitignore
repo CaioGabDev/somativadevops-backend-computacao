@@ -1,0 +1,25 @@
+# Build do Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Dados gravados pela aplicacao em execucao local
+dados/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+bin/
+out/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs e variaveis de ambiente
+*.log
+.env
