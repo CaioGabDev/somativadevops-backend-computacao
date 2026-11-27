@@ -1,0 +1,30 @@
+name: Monitoramento - Disponibilidade da API
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  verificar-status:
+    name: Verificar /status na Railway
+    runs-on: ubuntu-latest
+    env:
+      RAILWAY_URL: ${{ vars.RAILWAY_URL }}
+
+    steps:
+      - name: Consultar o endpoint /status
+        run: |
+          if [ -z "$RAILWAY_URL" ]; then
+            echo "Variável RAILWAY_URL não configurada no repositório. Nada a verificar."
+            exit 0
+          fi
+          codigo=$(curl -s -o resposta.json -w "%{http_code}" --max-time 30 "$RAILWAY_URL/status" || echo "000")
+          echo "HTTP $codigo"
+          cat resposta.json || true
+          echo "## Monitoramento" >> "$GITHUB_STEP_SUMMARY"
+          echo "URL: $RAILWAY_URL/status - HTTP $codigo" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$codigo" != "200" ]; then
+            echo "A API está fora do ar ou com erro!"
+            exit 1
+          fi
