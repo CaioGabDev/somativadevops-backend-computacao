@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Monitoramento de Máquinas</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f2f4f7; color: #1f2933; }
+        header { background: #1d3557; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 20px; margin: 0; }
+        #status { font-size: 14px; padding: 4px 10px; border-radius: 12px; background: #999; }
+        #status.online { background: #2a9d8f; }
+        main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        section { background: #fff; border-radius: 6px; padding: 16px 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+        h2 { font-size: 17px; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e4e7eb; }
+        th { background: #f7f9fb; }
+        form { display: flex; flex-wrap: wrap; gap: 8px; }
+        input, select, button { padding: 7px; font-size: 14px; }
+        button { background: #1d3557; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+        .msg { font-size: 13px; margin-top: 8px; }
+        .erro { color: #c0392b; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>CloudTech Solutions - Monitoramento de Máquinas Industriais</h1>
+    <span id="status">verificando...</span>
+</header>
+<main>
+    <section>
+        <h2>Cadastrar máquina</h2>
+        <form id="formMaquina">
+            <input name="nome" placeholder="Nome" required>
+            <input name="tipo" placeholder="Tipo" required>
+            <input name="setor" placeholder="Setor" required>
+            <select name="status">
+                <option>em operação</option>
+                <option>parada</option>
+                <option>em manutenção</option>
+            </select>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <div class="msg" id="msgMaquina"></div>
+    </section>
+
+    <section>
+        <h2>Registrar produção</h2>
+        <form id="formProducao">
+            <select name="maquinaId" id="selectMaquina"></select>
+            <input name="consumoKw" type="number" step="0.1" min="0" placeholder="Consumo (kW)" required>
+            <input name="horarioAcionamento" type="time" required>
+            <input name="pecasProduzidas" type="number" min="0" placeholder="Peças produzidas" required>
+            <button type="submit">Registrar</button>
+        </form>
+        <div class="msg" id="msgProducao"></div>
+    </section>
+
+    <section>
+        <h2>Máquinas e produção</h2>
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Nome</th><th>Status</th><th>Registros</th><th>Consumo total (kW)</th><th>Peças produzidas</th></tr>
+            </thead>
+            <tbody id="tabela"></tbody>
+        </table>
+    </section>
+</main>
+
+<script>
+    async function carregarStatus() {
+        const el = document.getElementById('status');
+        try {
+            const r = await fetch('/status');
+            const dados = await r.json();
+            el.textContent = dados.status;
+            el.className = dados.status === 'online' ? 'online' : '';
+        } catch (e) {
+            el.textContent = 'offline';
+        }
+    }
+
+    async function carregarTabela() {
+        const resumo = await (await fetch('/producao/resumo')).json();
+        const tabela = document.getElementById('tabela');
+        const select = document.getElementById('selectMaquina');
+        tabela.innerHTML = '';
+        select.innerHTML = '';
+        resumo.forEach(m => {
+            const tr = document.createElement('tr');
+            [m.maquinaId, m.nome, m.status, m.totalRegistros, m.consumoTotalKw, m.totalPecasProduzidas]
+                .forEach(valor => {
+                    const td = document.createElement('td');
+                    td.textContent = valor;
+                    tr.appendChild(td);
+                });
+            tabela.appendChild(tr);
+
+            const op = document.createElement('option');
+            op.value = m.maquinaId;
+            op.textContent = m.maquinaId + ' - ' + m.nome;
+            select.appendChild(op);
+        });
+    }
+
+    async function enviar(url, corpo, msgId) {
+        const msg = document.getElementById(msgId);
+        const r = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(corpo)
+        });
+        const dados = await r.json();
+        if (r.ok) {
+            msg.className = 'msg';
+            msg.textContent = 'Salvo com sucesso (HTTP ' + r.status + ', id ' + dados.id + ')';
+            carregarTabela();
+            return true;
+        }
+        msg.className = 'msg erro';
+        msg.textContent = 'Erro HTTP ' + r.status + ': ' + (dados.campos ? Object.values(dados.campos).join(', ') : dados.mensagem);
+        return false;
+    }
+
+    document.getElementById('formMaquina').addEventListener('submit', async e => {
+        e.preventDefault();
+        const corpo = Object.fromEntries(new FormData(e.target));
+        if (await enviar('/maquinas/cadastro', corpo, 'msgMaquina')) e.target.reset();
+    });
+
+    document.getElementById('formProducao').addEventListener('submit', async e => {
+        e.preventDefault();
+        const f = Object.fromEntries(new FormData(e.target));
+        const corpo = {
+            maquinaId: Number(f.maquinaId),
+            consumoKw: Number(f.consumoKw),
+            horarioAcionamento: f.horarioAcionamento,
+            pecasProduzidas: Number(f.pecasProduzidas)
+        };
+        if (await enviar('/producao', corpo, 'msgProducao')) e.target.reset();
+    });
+
+    carregarStatus();
+    carregarTabela();
+</script>
+</body>
+</html>

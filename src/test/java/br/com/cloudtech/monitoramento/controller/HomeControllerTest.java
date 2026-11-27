@@ -52,6 +52,14 @@ class HomeControllerTest extends TesteBase {
     }
 
     @Test
+    @DisplayName("GET /painel.html deve abrir o painel web")
+    void painelWebAbre() throws Exception {
+        mockMvc.perform(get("/painel.html"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("CloudTech Solutions")));
+    }
+
+    @Test
     @DisplayName("Endpoint inexistente deve retornar HTTP 404")
     void endpointInexistenteRetorna404() throws Exception {
         mockMvc.perform(get("/nao-existe"))

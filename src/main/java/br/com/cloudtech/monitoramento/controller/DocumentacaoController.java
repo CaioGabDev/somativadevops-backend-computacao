@@ -35,7 +35,8 @@ public class DocumentacaoController {
             new String[] {"POST", "/livros/cadastrar", "Cadastrar livro"},
             new String[] {"PUT", "/livros/alterar/{id}", "Alterar livro"},
             new String[] {"DELETE", "/livros/{id}", "Excluir livro"},
-            new String[] {"GET", "/actuator/health", "Saúde da aplicação (monitoramento)"});
+            new String[] {"GET", "/actuator/health", "Saúde da aplicação (monitoramento)"},
+            new String[] {"GET", "/painel.html", "Painel web simples com tabela e formulários"});
 
     @GetMapping("/documentacao")
     public Map<String, Object> documentacao() {
