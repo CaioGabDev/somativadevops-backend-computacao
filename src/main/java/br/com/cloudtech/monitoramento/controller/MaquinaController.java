@@ -1,6 +1,7 @@
 package br.com.cloudtech.monitoramento.controller;
 
 import java.net.URI;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -17,20 +18,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.cloudtech.monitoramento.exception.RecursoNaoEncontradoException;
 import br.com.cloudtech.monitoramento.models.Maquina;
+import br.com.cloudtech.monitoramento.models.Producao;
 import br.com.cloudtech.monitoramento.repository.MaquinaRepository;
+import br.com.cloudtech.monitoramento.repository.ProducaoRepository;
 import jakarta.validation.Valid;
 
 /**
- * CRUD das maquinas industriais (RF01 e RF03).
+ * CRUD das maquinas industriais (RF01 e RF03) e historico basico de producao.
  */
 @RestController
 @RequestMapping("/maquinas")
 public class MaquinaController {
 
     private final MaquinaRepository maquinaRepository;
+    private final ProducaoRepository producaoRepository;
 
-    public MaquinaController(MaquinaRepository maquinaRepository) {
+    public MaquinaController(MaquinaRepository maquinaRepository, ProducaoRepository producaoRepository) {
         this.maquinaRepository = maquinaRepository;
+        this.producaoRepository = producaoRepository;
     }
 
     // RF03 - lista as maquinas, com filtro opcional por status ou setor
@@ -45,7 +50,7 @@ public class MaquinaController {
 
     @GetMapping("/{id}")
     public Maquina buscar(@PathVariable Long id) {
-        return maquinaRepository.buscarPorId(id).orElseThrow(() -> naoEncontrada(id));
+        return buscarOuFalhar(id);
     }
 
     // RF01 - cadastro de maquina
@@ -62,14 +67,48 @@ public class MaquinaController {
     }
 
     @DeleteMapping("/{id}")
-    public Map<String, String> excluir(@PathVariable Long id) {
+    public Map<String, Object> excluir(@PathVariable Long id) {
         if (!maquinaRepository.remover(id)) {
             throw naoEncontrada(id);
         }
-        return Map.of("mensagem", "Máquina " + id + " removida com sucesso");
+        // os registros de producao da maquina removida tambem sao apagados
+        int registros = producaoRepository.removerSe(p -> p.getMaquinaId().equals(id));
+
+        Map<String, Object> resposta = new LinkedHashMap<>();
+        resposta.put("mensagem", "Máquina " + id + " removida com sucesso");
+        resposta.put("registrosDeProducaoRemovidos", registros);
+        return resposta;
+    }
+
+    // Historico basico de producao e consumo da maquina
+    @GetMapping("/{id}/historico")
+    public Map<String, Object> historico(@PathVariable Long id) {
+        Maquina maquina = buscarOuFalhar(id);
+        List<Producao> registros = producaoRepository.listarPorMaquina(id);
+
+        double consumoTotal = registros.stream().mapToDouble(Producao::getConsumoKw).sum();
+        int pecasTotal = registros.stream().mapToInt(Producao::getPecasProduzidas).sum();
+
+        Map<String, Object> resposta = new LinkedHashMap<>();
+        resposta.put("maquina", maquina);
+        resposta.put("totalRegistros", registros.size());
+        resposta.put("consumoTotalKw", arredondar(consumoTotal));
+        resposta.put("mediaConsumoKw", registros.isEmpty() ? 0 : arredondar(consumoTotal / registros.size()));
+        resposta.put("totalPecasProduzidas", pecasTotal);
+        resposta.put("pecasPorKw", consumoTotal == 0 ? 0 : arredondar(pecasTotal / consumoTotal));
+        resposta.put("registros", registros);
+        return resposta;
+    }
+
+    private Maquina buscarOuFalhar(Long id) {
+        return maquinaRepository.buscarPorId(id).orElseThrow(() -> naoEncontrada(id));
     }
 
     private RecursoNaoEncontradoException naoEncontrada(Long id) {
         return new RecursoNaoEncontradoException("Máquina com id " + id + " não encontrada");
+    }
+
+    private double arredondar(double valor) {
+        return Math.round(valor * 100.0) / 100.0;
     }
 }
