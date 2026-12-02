@@ -88,6 +88,16 @@ monitoramento-maquinas/
 
 Exemplos de requisição e resposta de cada endpoint: [docs/ENDPOINTS.md](docs/ENDPOINTS.md).
 
+## Documentos da entrega
+
+| Arquivo | Conteúdo |
+|---|---|
+| [docs/ENDPOINTS.md](docs/ENDPOINTS.md) | Documentação dos endpoints |
+| [docs/RELATORIO.md](docs/RELATORIO.md) | Relatório: fluxo DevOps, respostas das perguntas e análise |
+| [docs/Relatorio-Somativa.docx](docs/Relatorio-Somativa.docx) | Mesmo relatório em Word, com os espaços para os prints |
+| [docs/PASSO-A-PASSO-AULA.md](docs/PASSO-A-PASSO-AULA.md) | Passo a passo do deploy na Railway, testes no Thunder Client e prints |
+| [tests/thunder-client/](tests/thunder-client/) | Coleção de requisições e roteiro dos testes manuais |
+
 ### Exemplo - cadastro de máquina
 
 ```http
