@@ -4,7 +4,7 @@
 **Projeto:** API REST de Monitoramento de Máquinas Industriais
 **Aluno:** _[nome completo]_
 **Repositório:** https://github.com/CaioGabDev/somativadevops-backend-computacao
-**Aplicação publicada (Railway):** `https://<preencher-com-o-dominio>.up.railway.app`
+**Aplicação publicada (Railway):** https://somativadevops-backend-computacao-production.up.railway.app
 
 ---
 
@@ -91,7 +91,7 @@ A documentação completa dos endpoints está em [ENDPOINTS.md](ENDPOINTS.md).
 > _[print do navegador acessando a URL pública]_
 
 ### h) Endpoint /status
-> _[print de GET https://<dominio>.up.railway.app/status retornando "online"]_
+> _[print de GET https://somativadevops-backend-computacao-production.up.railway.app/status retornando "online"]_
 
 ## 6. Fluxo DevOps implementado
 
