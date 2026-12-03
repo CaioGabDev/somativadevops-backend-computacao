@@ -212,9 +212,9 @@ O workflow [.github/workflows/pipeline.yml](.github/workflows/pipeline.yml) é e
 2. A Railway encontra o `Dockerfile` e o `railway.json` e faz o build da imagem.
 3. Em **Settings > Networking**, clicar em **Generate Domain** (porta `8080`, a aplicação lê a variável `PORT`).
 4. Em **Settings > Source**, deixar a branch `main` e ativar **Wait for CI**, assim o deploy só acontece se o pipeline passar.
-5. Testar `https://<dominio>.up.railway.app/status`.
+5. Testar `https://somativadevops-backend-computacao-production.up.railway.app/status`.
 
-URL pública: `https://<preencher-com-o-dominio-da-railway>`
+URL pública: https://somativadevops-backend-computacao-production.up.railway.app
 
 ## Fluxo de branches
 
