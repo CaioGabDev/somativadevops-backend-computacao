@@ -66,8 +66,8 @@ A documentação completa dos endpoints está em [ENDPOINTS.md](ENDPOINTS.md).
 
 
 ### b) Histórico de commits
-![Histórico de commits da branch main](prints/02-commits.jpg)
-*Histórico de commits da branch main*
+![Histórico de commits da branch main: branches feature/* e merges](prints/02-commits.jpg)
+*Histórico de commits da branch main: branches feature/* e merges*
 
 
 ### c) Branches e merges
