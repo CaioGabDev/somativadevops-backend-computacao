@@ -2,7 +2,7 @@
 
 **Empresa:** CloudTech Solutions
 **Projeto:** API REST de Monitoramento de Máquinas Industriais
-**Aluno:** Caio Lacerda
+**Aluno:** Caio Gabriel Lacerda Silva
 **Repositório:** https://github.com/CaioGabDev/somativadevops-backend-computacao
 **Aplicação publicada (Railway):** https://somativadevops-backend-computacao-production.up.railway.app
 
