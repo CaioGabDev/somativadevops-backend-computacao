@@ -1,6 +1,8 @@
 # Passo a passo para finalizar a entrega
 
-O código, os testes, o pipeline e a documentação já estão no GitHub. Falta: deploy na Railway, testes no Thunder Client e os prints do relatório.
+> **Situação (03/12/2026):** deploy feito na Railway (https://somativadevops-backend-computacao-production.up.railway.app), com *Wait for CI* ativo na branch `main`. Os prints já estão em [`docs/prints/`](prints/), no [`RELATORIO.md`](RELATORIO.md) e no [`Relatorio-Somativa.docx`](Relatorio-Somativa.docx). Os testes manuais foram feitos no Hoppscotch; se o professor exigir o Thunder Client, basta repetir a seção 2 abaixo.
+
+O código, os testes, o pipeline e a documentação já estão no GitHub.
 
 O relatório em Word para colar os prints está em [`docs/Relatorio-Somativa.docx`](Relatorio-Somativa.docx) (no GitHub: abrir o arquivo > botão **Download raw file**).
 
