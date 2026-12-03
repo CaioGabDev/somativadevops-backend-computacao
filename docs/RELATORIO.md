@@ -2,7 +2,7 @@
 
 **Empresa:** CloudTech Solutions
 **Projeto:** API REST de Monitoramento de Máquinas Industriais
-**Aluno:** _[nome completo]_
+**Aluno:** Caio Lacerda
 **Repositório:** https://github.com/CaioGabDev/somativadevops-backend-computacao
 **Aplicação publicada (Railway):** https://somativadevops-backend-computacao-production.up.railway.app
 
@@ -61,37 +61,86 @@ A documentação completa dos endpoints está em [ENDPOINTS.md](ENDPOINTS.md).
 ## 5. Evidências
 
 ### a) Repositório Git
-> _[print da página inicial do repositório no GitHub]_
+![Página inicial do repositório no GitHub](prints/01-repositorio.jpg)
+*Página inicial do repositório no GitHub*
+
 
 ### b) Histórico de commits
-> _[print de `git log --oneline --graph --all` ou da aba Commits do GitHub]_
+![Histórico de commits da branch main](prints/02-commits.jpg)
+*Histórico de commits da branch main*
+
 
 ### c) Branches e merges
-> _[print da lista de branches no GitHub: main, develop e feature/*]_
-> _[print do gráfico de merges (Insights > Network) ou dos pull requests]_
+![Branches: main, develop e feature/*](prints/03-branches.jpg)
+*Branches: main, develop e feature/**
+
+![Insights > Network: gráfico das branches e dos merges](prints/04-network.jpg)
+*Insights > Network: gráfico das branches e dos merges*
+
 
 ### d) Testes automatizados
-> _[print do resultado de `./mvnw test` mostrando `Tests run: 30, Failures: 0, Errors: 0` e `BUILD SUCCESS`]_
-> _[print de uma das classes de teste, ex.: `MaquinaControllerTest`]_
+![./mvnw -B test no GitHub Actions: Tests run: 30, Failures: 0, Errors: 0 - BUILD SUCCESS](prints/06-tests-run-30.jpg)
+*./mvnw -B test no GitHub Actions: Tests run: 30, Failures: 0, Errors: 0 - BUILD SUCCESS*
+
+![Resumo dos testes por classe (30 testes)](prints/06-resumo-testes.jpg)
+*Resumo dos testes por classe (30 testes)*
+
+![MaquinaControllerTest.java (JUnit 5 + MockMvc)](prints/05-codigo-teste.jpg)
+*MaquinaControllerTest.java (JUnit 5 + MockMvc)*
+
 
 ### e) Pipeline executado com sucesso
-> _[print da aba Actions com o workflow "Pipeline CI - Build e Testes" em verde]_
-> _[print dos passos do job e do resumo dos testes]_
+![Aba Actions com as execuções do pipeline em verde](prints/07-actions.jpg)
+*Aba Actions com as execuções do pipeline em verde*
 
-### f) Testes no Thunder Client (GET, POST, PUT e DELETE)
-> _[print GET /maquinas]_
-> _[print POST /maquinas/cadastro - 201]_
-> _[print PUT /maquinas/1 - 200]_
-> _[print DELETE /maquinas/3 - 200]_
-> _[print POST /producao - 201]_
-> _[print GET /maquinas/999 - 404]_
+![Execução na main: build e testes + deploy na Railway](prints/07-actions-run.jpg)
+*Execução na main: build e testes + deploy na Railway*
+
+![Passos do job: checkout, Java 21, dependências, compilação, testes e .jar](prints/08-passos-job.jpg)
+*Passos do job: checkout, Java 21, dependências, compilação, testes e .jar*
+
+
+### f) Testes manuais das requisições (GET, POST, PUT e DELETE)
+
+Requisições feitas na API publicada com o Hoppscotch (cliente de API web, mesma função do Thunder Client), usando os métodos, endereços e corpos JSON do roteiro em `tests/thunder-client`.
+
+![GET /maquinas - 200 OK](prints/09-get-maquinas.jpg)
+*GET /maquinas - 200 OK*
+
+![POST /maquinas/cadastro - 201 Created](prints/10-post-maquina.jpg)
+*POST /maquinas/cadastro - 201 Created*
+
+![PUT /maquinas/1 - 200 OK](prints/11-put-maquina.jpg)
+*PUT /maquinas/1 - 200 OK*
+
+![DELETE /maquinas/3 - 200 OK](prints/12-delete-maquina.jpg)
+*DELETE /maquinas/3 - 200 OK*
+
+![POST /producao - 201 Created](prints/13-post-producao.jpg)
+*POST /producao - 201 Created*
+
+![GET /maquinas/999 - 404 Not Found](prints/14-get-999.jpg)
+*GET /maquinas/999 - 404 Not Found*
+
+![POST /livros/cadastrar - 201 Created](prints/15-post-livro.jpg)
+*POST /livros/cadastrar - 201 Created*
+
+![PUT /livros/alterar/1 - 200 OK](prints/16-put-livro.jpg)
+*PUT /livros/alterar/1 - 200 OK*
+
 
 ### g) Aplicação acessível na Railway
-> _[print do painel da Railway com o deploy ativo]_
-> _[print do navegador acessando a URL pública]_
+![Painel da Railway com o deploy ativo](prints/17-railway.jpg)
+*Painel da Railway com o deploy ativo*
+
+![Navegador acessando https://somativadevops-backend-computacao-production.up.railway.app/painel.html](prints/18-painel.jpg)
+*Navegador acessando https://somativadevops-backend-computacao-production.up.railway.app/painel.html*
+
 
 ### h) Endpoint /status
-> _[print de GET https://somativadevops-backend-computacao-production.up.railway.app/status retornando "online"]_
+![GET https://somativadevops-backend-computacao-production.up.railway.app/status retornando "online"](prints/19-status.jpg)
+*GET https://somativadevops-backend-computacao-production.up.railway.app/status retornando "online"*
+
 
 ## 6. Fluxo DevOps implementado
 
