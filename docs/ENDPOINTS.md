@@ -1,7 +1,7 @@
 # Documentação dos endpoints
 
 URL base local: `http://localhost:8080`
-URL base em produção: `https://<dominio>.up.railway.app`
+URL base em produção: `https://somativadevops-backend-computacao-production.up.railway.app`
 
 Todas as respostas são em JSON. Os erros seguem o mesmo formato:
 

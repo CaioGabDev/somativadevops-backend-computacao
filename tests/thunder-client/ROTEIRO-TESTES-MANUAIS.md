@@ -8,7 +8,7 @@ Os testes automatizados (JUnit 5 + MockMvc) ficam em `src/test/java`, que é a p
 2. Abrir o Thunder Client > **Collections** > menu (☰) > **Import** e escolher o arquivo `colecao-monitoramento-maquinas.json`.
 3. Nas configurações da coleção, conferir a variável `baseUrl`:
    - local: `http://localhost:8080`
-   - produção: `https://<dominio>.up.railway.app`
+   - produção: `https://somativadevops-backend-computacao-production.up.railway.app`
 4. Subir a aplicação localmente com `./mvnw spring-boot:run` (para os testes locais).
 
 ## Casos de teste
